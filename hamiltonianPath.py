@@ -1,4 +1,5 @@
 from itertools import combinations
+from itertools import product
 
 def load_instance(input_file_name):
     global NUMBER_OF_VERTECES, NUMBER_OF_EDGES, START_VERTEX, GOAL_VERTEX, ATOMIC_STATEMENTS
@@ -110,6 +111,8 @@ def restrict_to_be_path(cnf): # the edges must create one path from start to goa
 
     every_vertex_one_position(position_statements, cnf)
     every_position_one_vertex(position_statements, cnf)
+
+    special_implication_to_cnf([1, 2, 3, 4, 5, 6, 7])
     
 
 
@@ -154,12 +157,24 @@ def every_position_one_vertex(position_statements, cnf):
 # format: A -> ((B and C) or (D and E) or .... )
 def special_implication_to_cnf(variables): # input is list of variables [A, B, C, D] where it means statement above
 
-    len_of_parts = len(variables) // 2 + 1
+    new_cnf = []
+    len_of_parts = len(variables) // 2
+
+    one_zero_vectors = list(product([0, 1], repeat=len_of_parts))
+
+    for vector in one_zero_vectors:
+
+        part_of_cnf = [-variables[0]]
+
+        for i in range(len(vector)):
+            index_of_var = 2*i + 1 + vector[i]
+            part_of_cnf.append(variables[index_of_var])
+
+        new_cnf.append(part_of_cnf)
+
+    return new_cnf
 
 
-
-    all_statements = [[] for _ in range(len(2**len(variables)))]
-    for i in range(2**len(variables)):
 
 
 
