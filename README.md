@@ -12,11 +12,11 @@
 - [ ] additional options and statistics of solving
 
 ### README
-- [] problem description (parameters, constraints, examples, ...)
-- [] encoding to CNF
-- [] user documentation of python script
-- [] example instances 
-- [] experiments
+- [ ] problem description (parameters, constraints, examples, ...)
+- [ ] encoding to CNF
+- [ ] user documentation of python script
+- [ ] example instances 
+- [ ] experiments
 
 ### Hamiltonian Path Problem
 Graph G, directed or undirected, verteces s and t, starting and ending
