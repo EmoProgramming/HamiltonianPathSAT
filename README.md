@@ -5,10 +5,10 @@
 ### Python script
 
 - [x] handle input problem
-- [ ] encode to CNF in format DIMACS CNF
-- [ ] call Glucose solver, find solution 
-- [ ] decodes back
-- [ ] print human-readable solution
+- [x] encode to CNF in format DIMACS CNF
+- [x] call Glucose solver, find solution 
+- [x] decodes back
+- [x] print human-readable solution
 - [ ] additional options and statistics of solving
 
 ### README
