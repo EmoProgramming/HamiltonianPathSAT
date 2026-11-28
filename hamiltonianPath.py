@@ -178,7 +178,7 @@ def special_implication_to_cnf(variables): # input is list of variables [A, B, C
             part_of_cnf.append(variables[index_of_var])
 
         new_cnf.append(part_of_cnf)
-        
+
     return new_cnf
 
 def get_position_statement(position_statements, vertex, position):
@@ -212,6 +212,30 @@ def call_solver(output_name, solver_name, verbosity):
 def print_result(result):
     for line in result.stdout.decode('utf-8').split('\n'):
         print(line) 
+
+    if (result.returncode == 20):
+        return
+
+    model = []
+    for line in result.stdout.decode('utf-8').split('\n'):
+        if line.startswith("v"):
+            vars = line.split(" ")
+            vars.remove("v")
+            model += [int(vars[i]) for i in range(NUMBER_OF_EDGES)]
+
+    print()
+    print("##################################################################")
+    print("###########[ Human readable result of Hamiltonian Path Problem ]###########")
+    print("##################################################################")
+    print()
+
+    print("These are edges that are part of Hamiltonian Path from vertex", START_VERTEX, "to vertex", GOAL_VERTEX)
+    for edge in model:
+        if (edge > 0):
+            print(edges[edge][0], "->", edges[edge][1])
+
+
+
 
 
 if __name__ == "__main__":
