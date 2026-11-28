@@ -2,20 +2,25 @@ from itertools import combinations
 
 def load_instance(input_file_name):
     global NUMBER_OF_VERTECES, NUMBER_OF_EDGES, START_VERTEX, GOAL_VERTEX, ATOMIC_STATEMENTS
-    global out_edges, in_edges
+    global out_edges, in_edges, verteces, edge_in_graph
 
-    edges = {}
-    out_edges = {}
-    in_edges = {}
-    ATOMIC_STATEMENTS = [] # edge is in Hamiltonian path
+    edges = {} # edges[i] is edge i-th in the input
+    verteces = [] # all verteces from 1, ..., NUMBER_OF_VERTECES
+    edge_in_graph = [] # edge in position edges[i] is in Hamiltonian path
+    ATOMIC_STATEMENTS = [] # all atomic statements used in final CNF
 
 
     with open(input_file_name, "r") as file:
         NUMBER_OF_VERTECES, NUMBER_OF_EDGES = map(int, file.readline().split())
-        START_VERTEX, GOAL_VERTEX = map(int, file.readline().split())
+        START_VERTEX, GOAL_VERTEX = map(int, file.readline().split()) # start and end of hamiltonian path
+
+        out_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTECES)} # out_edges[i] are all edges that ends in vertex i
+        in_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTECES)} 
 
         for i in range(NUMBER_OF_EDGES):
-            ATOMIC_STATEMENTS.append(i+1)
+            edge_in_graph.append(i+1)
+            ATOMIC_STATEMENTS.append(i+1) # it is also atomic statement
+            verteces.append(i+1)
 
         number_of_edge = 1
 
@@ -27,15 +32,9 @@ def load_instance(input_file_name):
 
                 edges[number_of_edge] = [u, v]
 
-                if u not in out_edges:
-                    out_edges[u] = [number_of_edge]
-                else:
-                    out_edges[u].append(number_of_edge)
+                out_edges[u].append(number_of_edge)
 
-                if v not in in_edges:
-                    in_edges[v] = [number_of_edge]
-                else:
-                    in_edges[v].append(number_of_edge)
+                in_edges[v].append(number_of_edge)
 
             number_of_edge += 1
 
@@ -47,23 +46,20 @@ def load_instance(input_file_name):
 
 def encode():
 
-    cnf = []
+    cnf = [] # final cnf to solver
 
-    restrict_number_of_edges(cnf)
-    restrict_degrees_of_path(cnf)
+    restrict_number_of_edges(cnf) # exactly NUMBER_OF_VERTECES - 1 edges must be in hamiltonian path
+    restrict_degrees_of_path(cnf) # each vertex must have 1 in and 1 out edges except start and goal vertex
 
     print(cnf)
 
 
 
 def restrict_number_of_edges(cnf):
-
-        new_cnf = cnf_for_n_from_k(ATOMIC_STATEMENTS, len(ATOMIC_STATEMENTS), NUMBER_OF_VERTECES-1)
-
-        #print(new_cnf)
+        new_cnf = exactly_n_from_k(edge_in_graph, NUMBER_OF_VERTECES-1, len(edge_in_graph))
         cnf += new_cnf
 
-def cnf_for_n_from_k(variables, k, n):
+def exactly_n_from_k(variables, n, k): # add cnf statement, that exactly n variables must be satisfied
 
     new_cnf = []
     combs = combinations(variables, k - n + 1)
@@ -88,15 +84,14 @@ def cnf_for_n_from_k(variables, k, n):
 
 
 def restrict_degrees_of_path(cnf): # degree of every vertex, except goal vertex, is 1
-    #print(in_edges)
-    #print(out_edges)
+
     for vertex in in_edges:
 
         if vertex == START_VERTEX: # skip start vertex, because its deg of in edges must be 0
             continue
 
         variables = in_edges[vertex]
-        cnf_for_deg_in = cnf_for_n_from_k(variables, len(variables), 1)
+        cnf_for_deg_in = exactly_n_from_k(variables, 1, len(variables))
         cnf += cnf_for_deg_in
         #print(cnf_for_deg_in)
 
@@ -106,15 +101,41 @@ def restrict_degrees_of_path(cnf): # degree of every vertex, except goal vertex,
             continue
 
         variables = out_edges[vertex]
-        cnf_for_deg_out = cnf_for_n_from_k(variables, len(variables), 1)
+        cnf_for_deg_out = exactly_n_from_k(variables, 1,  len(variables))
         cnf += cnf_for_deg_out
         #print(cnf_for_deg_out)
 
-    
-    
+def restrict_to_be_path(): # the edges must create one path from start to goal
+    position_statements = vertex_positions()
+
+    print(position_statements)
+
+
+def vertex_positions():
+    atomic_statements_size = len(ATOMIC_STATEMENTS)
+    atomic_statement_index = atomic_statements_size + 1
+
+    position_statements = [[] for _ in range(NUMBER_OF_VERTECES)]
+
+    for i in range(NUMBER_OF_VERTECES):
+
+        for j in range(NUMBER_OF_VERTECES):
+
+            position_statements[i].append(atomic_statement_index)
+            atomic_statement_index += 1
+
+    print(position_statements)
+
+    return position_statements
+
+def every_vertex_one_position():
+    pass
 
 
 
 
 load_instance("./instances/input-triangle.in")
-encode()
+#encode()
+
+
+restrict_to_be_path()
