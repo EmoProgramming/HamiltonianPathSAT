@@ -4,7 +4,7 @@
 
 ### Python script
 
-- [ ] handle input problem
+- [ x ] handle input problem
 - [ ] encode to CNF in format DIMACS CNF
 - [ ] call Glucose solver, find solution 
 - [ ] decodes back
