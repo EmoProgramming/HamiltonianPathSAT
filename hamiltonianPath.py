@@ -1,6 +1,10 @@
 from itertools import combinations
 from itertools import product
 
+import subprocess
+
+from argparse import ArgumentParser
+
 def load_instance(input_file_name):
     global NUMBER_OF_VERTECES, NUMBER_OF_EDGES, START_VERTEX, GOAL_VERTEX, ATOMIC_STATEMENTS
     global out_edges, in_edges, verteces, edge_in_graph, edges
@@ -38,8 +42,6 @@ def load_instance(input_file_name):
                 in_edges[v].append(number_of_edge)
 
             number_of_edge += 1
-
-        print(edges)
     
 
     return edges
@@ -56,7 +58,8 @@ def encode():
 
     restrict_to_be_path(cnf, position_statements)
 
-    #print(cnf)
+    return cnf, len(ATOMIC_STATEMENTS)
+
 
 
 
@@ -115,8 +118,8 @@ def restrict_to_be_path(cnf, position_statements): # the edges must create one p
     every_vertex_one_position(position_statements, cnf)
     every_position_one_vertex(position_statements, cnf)
 
-    path_from_start_to_goal(position_statements)
-    
+    path_from_start_to_goal(position_statements, cnf)
+
 
 
 def vertex_positions():
@@ -175,27 +178,54 @@ def special_implication_to_cnf(variables): # input is list of variables [A, B, C
             part_of_cnf.append(variables[index_of_var])
 
         new_cnf.append(part_of_cnf)
-
+        
     return new_cnf
 
 def get_position_statement(position_statements, vertex, position):
     return position_statements[vertex-1][position-1]
 
-def path_from_start_to_goal(position_statements):
+def path_from_start_to_goal(position_statements, cnf):
 
     for edge in edge_in_graph:
         special_implication = [edge]
         edge_verteces = edges[edge]
-        print(edge, edge_verteces)
+        #print(edge, edge_verteces)
         for i in range(NUMBER_OF_VERTECES - 1):
             position_statemet1 = get_position_statement(position_statements, edge_verteces[0], i+1)
             position_statemet2 = get_position_statement(position_statements, edge_verteces[1], i+2)
             #print(position_statemet1, position_statemet2)
             special_implication += [position_statemet1, position_statemet2]
-        print(special_implication)
+        #print(special_implication)
 
-load_instance("./instances/input-triangle.in")
-#encode()
+        new_cnf = special_implication_to_cnf(special_implication)
+        cnf += new_cnf
+
+def create_formula_file(output_name, cnf, atomic_statements_size):
+    with open(output_name, "w") as file:
+        file.write("p cnf " + str(atomic_statements_size) + " " + str(len(cnf)) + '\n')
+        for clause in cnf:
+            file.write(' '.join(str(lit) for lit in clause) + " " + "0" + '\n')
+
+def call_solver(output_name, solver_name, verbosity):
+    return subprocess.run(['./' + solver_name, '-model', '-verb=' + str(verbosity) , output_name], stdout=subprocess.PIPE)
+
+def print_result(result):
+    for line in result.stdout.decode('utf-8').split('\n'):
+        print(line) 
 
 
-encode()
+if __name__ == "__main__":
+
+
+    load_instance("./instances/input-triangle.in")
+
+    cnf, atomic_statements_size = encode()
+
+    output_name = "formula.cnf"
+    solver_name = "glucose-simp"
+
+    create_formula_file(output_name, cnf, len(ATOMIC_STATEMENTS))
+    
+    result = call_solver(output_name, solver_name, 0)
+
+    print_result(result)
