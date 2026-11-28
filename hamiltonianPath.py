@@ -105,16 +105,19 @@ def restrict_degrees_of_path(cnf): # degree of every vertex, except goal vertex,
         cnf += cnf_for_deg_out
         #print(cnf_for_deg_out)
 
-def restrict_to_be_path(): # the edges must create one path from start to goal
+def restrict_to_be_path(cnf): # the edges must create one path from start to goal
     position_statements = vertex_positions()
 
-    print(position_statements)
+    every_vertex_one_position(position_statements, cnf)
+    every_position_one_vertex(position_statements, cnf)
+    
 
 
 def vertex_positions():
     atomic_statements_size = len(ATOMIC_STATEMENTS)
     atomic_statement_index = atomic_statements_size + 1
 
+    # position_statements[i][j] - vertex i has position j
     position_statements = [[] for _ in range(NUMBER_OF_VERTECES)]
 
     for i in range(NUMBER_OF_VERTECES):
@@ -124,13 +127,39 @@ def vertex_positions():
             position_statements[i].append(atomic_statement_index)
             atomic_statement_index += 1
 
-    print(position_statements)
-
     return position_statements
 
-def every_vertex_one_position():
-    pass
+def every_vertex_one_position(position_statements, cnf): # each vertex may have only 1 position
 
+    for vertex_positions in position_statements:
+        cnf_vertex_one_position = exactly_n_from_k(vertex_positions, 1, len(vertex_positions))
+        cnf += cnf_vertex_one_position
+        #print(cnf_vertex_one_position)
+
+def every_position_one_vertex(position_statements, cnf):
+
+    for i in range(NUMBER_OF_VERTECES):
+
+        verteces_at_one_position = []
+
+        for j in range(NUMBER_OF_VERTECES):
+
+            verteces_at_one_position.append(position_statements[j][i])
+
+        cnf_position_one_vertex = exactly_n_from_k(verteces_at_one_position, 1, len(verteces_at_one_position))
+        cnf += cnf_position_one_vertex
+        print(cnf_position_one_vertex)
+
+
+# format: A -> ((B and C) or (D and E) or .... )
+def special_implication_to_cnf(variables): # input is list of variables [A, B, C, D] where it means statement above
+
+    len_of_parts = len(variables) // 2 + 1
+
+
+
+    all_statements = [[] for _ in range(len(2**len(variables)))]
+    for i in range(2**len(variables)):
 
 
 
@@ -138,4 +167,4 @@ load_instance("./instances/input-triangle.in")
 #encode()
 
 
-restrict_to_be_path()
+restrict_to_be_path([])
