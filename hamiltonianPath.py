@@ -6,28 +6,28 @@ import subprocess
 from argparse import ArgumentParser
 
 def load_instance(input_file_name):
-    global NUMBER_OF_VERTECES, NUMBER_OF_EDGES, START_VERTEX, GOAL_VERTEX, ATOMIC_STATEMENTS
-    global out_edges, in_edges, verteces, edge_in_graph, edges, neighbors
+    global NUMBER_OF_VERTICES, NUMBER_OF_EDGES, START_VERTEX, GOAL_VERTEX, ATOMIC_STATEMENTS
+    global out_edges, in_edges, vertices, edge_in_graph, edges, neighbors
 
     edges = {} # edges[i] is edge i-th in the input
-    verteces = [] # all verteces from 1, ..., NUMBER_OF_VERTECES
+    vertices = [] # all vertices from 1, ..., NUMBER_OF_VERTICES
     edge_in_graph = [] # edge in position edges[i] is in Hamiltonian path
     ATOMIC_STATEMENTS = [] # all atomic statements used in final CNF
 
 
     with open(input_file_name, "r") as file:
-        NUMBER_OF_VERTECES, NUMBER_OF_EDGES = map(int, file.readline().split())
+        NUMBER_OF_VERTICES, NUMBER_OF_EDGES = map(int, file.readline().split())
         START_VERTEX, GOAL_VERTEX = map(int, file.readline().split()) # start and end of hamiltonian path
 
-        out_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTECES)} # out_edges[i] are all edges that ends in vertex i
-        in_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTECES)} 
+        out_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTICES)} # out_edges[i] are all edges that ends in vertex i
+        in_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTICES)} 
 
-        neighbors = {vertex+1:[] for vertex in range(NUMBER_OF_VERTECES)}
+        neighbors = {vertex+1:[] for vertex in range(NUMBER_OF_VERTICES)}
 
         for i in range(NUMBER_OF_EDGES):
             edge_in_graph.append(i+1)
             ATOMIC_STATEMENTS.append(i+1) # it is also atomic statement
-            verteces.append(i+1)
+            vertices.append(i+1)
 
         number_of_edge = 1
 
@@ -55,7 +55,7 @@ def encode():
 
     cnf = [] # final cnf to solver
 
-    restrict_number_of_edges(cnf) # exactly NUMBER_OF_VERTECES - 1 edges must be in hamiltonian path
+    restrict_number_of_edges(cnf) # exactly NUMBER_OF_VERTICES - 1 edges must be in hamiltonian path
     restrict_degrees_of_path(cnf) # each vertex must have 1 in and 1 out edges except start and goal vertex
 
     position_statements = vertex_positions() # helper statements, vertex i is on position j
@@ -68,7 +68,7 @@ def encode():
 
 
 def restrict_number_of_edges(cnf):
-        new_cnf = exactly_n_from_k(edge_in_graph, NUMBER_OF_VERTECES-1, len(edge_in_graph))
+        new_cnf = exactly_n_from_k(edge_in_graph, NUMBER_OF_VERTICES-1, len(edge_in_graph))
         cnf += new_cnf
 
 def exactly_n_from_k(variables, n, k): # add cnf statement, that exactly n variables must be satisfied
@@ -131,11 +131,11 @@ def vertex_positions():
     atomic_statement_index = atomic_statements_size + 1
 
     # position_statements[i][j] - vertex i has position j
-    position_statements = [[] for _ in range(NUMBER_OF_VERTECES)]
+    position_statements = [[] for _ in range(NUMBER_OF_VERTICES)]
 
-    for i in range(NUMBER_OF_VERTECES):
+    for i in range(NUMBER_OF_VERTICES):
 
-        for j in range(NUMBER_OF_VERTECES):
+        for j in range(NUMBER_OF_VERTICES):
 
             position_statements[i].append(atomic_statement_index)
             ATOMIC_STATEMENTS.append(atomic_statement_index)
@@ -152,15 +152,15 @@ def every_vertex_one_position(position_statements, cnf): # each vertex may have 
 
 def every_position_one_vertex(position_statements, cnf):
 
-    for i in range(NUMBER_OF_VERTECES):
+    for i in range(NUMBER_OF_VERTICES):
 
-        verteces_at_one_position = []
+        vertices_at_one_position = []
 
-        for j in range(NUMBER_OF_VERTECES):
+        for j in range(NUMBER_OF_VERTICES):
 
-            verteces_at_one_position.append(position_statements[j][i])
+            vertices_at_one_position.append(position_statements[j][i])
 
-        cnf_position_one_vertex = exactly_n_from_k(verteces_at_one_position, 1, len(verteces_at_one_position))
+        cnf_position_one_vertex = exactly_n_from_k(vertices_at_one_position, 1, len(vertices_at_one_position))
         cnf += cnf_position_one_vertex
         #print(cnf_position_one_vertex)
 
@@ -192,11 +192,11 @@ def path_from_start_to_goal(position_statements, cnf):
 
     for edge in edge_in_graph:
         special_implication = [edge]
-        edge_verteces = edges[edge]
-        #print(edge, edge_verteces)
-        for i in range(NUMBER_OF_VERTECES - 1):
-            position_statemet1 = get_position_statement(position_statements, edge_verteces[0], i+1)
-            position_statemet2 = get_position_statement(position_statements, edge_verteces[1], i+2)
+        edge_vertices = edges[edge]
+        #print(edge, edge_vertices)
+        for i in range(NUMBER_OF_VERTICES - 1):
+            position_statemet1 = get_position_statement(position_statements, edge_vertices[0], i+1)
+            position_statemet2 = get_position_statement(position_statements, edge_vertices[1], i+2)
             #print(position_statemet1, position_statemet2)
             special_implication += [position_statemet1, position_statemet2]
         #print(special_implication)
