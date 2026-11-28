@@ -3,7 +3,7 @@ from itertools import product
 
 def load_instance(input_file_name):
     global NUMBER_OF_VERTECES, NUMBER_OF_EDGES, START_VERTEX, GOAL_VERTEX, ATOMIC_STATEMENTS
-    global out_edges, in_edges, verteces, edge_in_graph
+    global out_edges, in_edges, verteces, edge_in_graph, edges
 
     edges = {} # edges[i] is edge i-th in the input
     verteces = [] # all verteces from 1, ..., NUMBER_OF_VERTECES
@@ -52,7 +52,11 @@ def encode():
     restrict_number_of_edges(cnf) # exactly NUMBER_OF_VERTECES - 1 edges must be in hamiltonian path
     restrict_degrees_of_path(cnf) # each vertex must have 1 in and 1 out edges except start and goal vertex
 
-    print(cnf)
+    position_statements = vertex_positions() # helper statements, vertex i is on position j
+
+    restrict_to_be_path(cnf, position_statements)
+
+    #print(cnf)
 
 
 
@@ -106,13 +110,12 @@ def restrict_degrees_of_path(cnf): # degree of every vertex, except goal vertex,
         cnf += cnf_for_deg_out
         #print(cnf_for_deg_out)
 
-def restrict_to_be_path(cnf): # the edges must create one path from start to goal
-    position_statements = vertex_positions()
+def restrict_to_be_path(cnf, position_statements): # the edges must create one path from start to goal
 
     every_vertex_one_position(position_statements, cnf)
     every_position_one_vertex(position_statements, cnf)
 
-    special_implication_to_cnf([1, 2, 3, 4, 5, 6, 7])
+    path_from_start_to_goal(position_statements)
     
 
 
@@ -128,6 +131,7 @@ def vertex_positions():
         for j in range(NUMBER_OF_VERTECES):
 
             position_statements[i].append(atomic_statement_index)
+            ATOMIC_STATEMENTS.append(atomic_statement_index)
             atomic_statement_index += 1
 
     return position_statements
@@ -151,7 +155,7 @@ def every_position_one_vertex(position_statements, cnf):
 
         cnf_position_one_vertex = exactly_n_from_k(verteces_at_one_position, 1, len(verteces_at_one_position))
         cnf += cnf_position_one_vertex
-        print(cnf_position_one_vertex)
+        #print(cnf_position_one_vertex)
 
 
 # format: A -> ((B and C) or (D and E) or .... )
@@ -174,12 +178,24 @@ def special_implication_to_cnf(variables): # input is list of variables [A, B, C
 
     return new_cnf
 
+def get_position_statement(position_statements, vertex, position):
+    return position_statements[vertex-1][position-1]
 
+def path_from_start_to_goal(position_statements):
 
-
+    for edge in edge_in_graph:
+        special_implication = [edge]
+        edge_verteces = edges[edge]
+        print(edge, edge_verteces)
+        for i in range(NUMBER_OF_VERTECES - 1):
+            position_statemet1 = get_position_statement(position_statements, edge_verteces[0], i+1)
+            position_statemet2 = get_position_statement(position_statements, edge_verteces[1], i+2)
+            #print(position_statemet1, position_statemet2)
+            special_implication += [position_statemet1, position_statemet2]
+        print(special_implication)
 
 load_instance("./instances/input-triangle.in")
 #encode()
 
 
-restrict_to_be_path([])
+encode()
