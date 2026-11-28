@@ -7,7 +7,7 @@ from argparse import ArgumentParser
 
 def load_instance(input_file_name):
     global NUMBER_OF_VERTECES, NUMBER_OF_EDGES, START_VERTEX, GOAL_VERTEX, ATOMIC_STATEMENTS
-    global out_edges, in_edges, verteces, edge_in_graph, edges
+    global out_edges, in_edges, verteces, edge_in_graph, edges, neighbors
 
     edges = {} # edges[i] is edge i-th in the input
     verteces = [] # all verteces from 1, ..., NUMBER_OF_VERTECES
@@ -21,6 +21,8 @@ def load_instance(input_file_name):
 
         out_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTECES)} # out_edges[i] are all edges that ends in vertex i
         in_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTECES)} 
+
+        neighbors = {vertex+1:[] for vertex in range(NUMBER_OF_VERTECES)}
 
         for i in range(NUMBER_OF_EDGES):
             edge_in_graph.append(i+1)
@@ -40,6 +42,8 @@ def load_instance(input_file_name):
                 out_edges[u].append(number_of_edge)
 
                 in_edges[v].append(number_of_edge)
+
+                neighbors[u].append(v)
 
             number_of_edge += 1
     
@@ -225,14 +229,28 @@ def print_result(result):
 
     print()
     print("##################################################################")
-    print("###########[ Human readable result of Hamiltonian Path Problem ]###########")
+    print("######[ Human readable result of Hamiltonian Path Problem  ]######")
     print("##################################################################")
     print()
 
+    print("These are neighbors of each vertex")
+    print("VERTEX | ITS NEIGHBORS")
+    for vertex in neighbors:
+        print(vertex, end=" | ")
+        print(neighbors[vertex])
+    print()
+
     print("These are edges that are part of Hamiltonian Path from vertex", START_VERTEX, "to vertex", GOAL_VERTEX)
+    edges_dict = {}
     for edge in model:
         if (edge > 0):
-            print(edges[edge][0], "->", edges[edge][1])
+            edges_dict.update({edges[edge][0]: edges[edge][1]})
+
+    vertex = START_VERTEX
+    while vertex != GOAL_VERTEX:
+        print(vertex, "->", edges_dict[vertex])
+        vertex = edges_dict[vertex]
+        
 
 
 
@@ -240,16 +258,53 @@ def print_result(result):
 
 if __name__ == "__main__":
 
+    parser = ArgumentParser()
 
-    load_instance("./instances/input-triangle.in")
+    parser.add_argument(
+        "-i",
+        "--input",
+        default="./instances/input-triangle.in",
+        type=str,
+        help=(
+            "The instance file."
+        ),
+    )
+    parser.add_argument(
+        "-o",
+        "--output",
+        default="formula.cnf",
+        type=str,
+        help=(
+            "Output file for the DIMACS format (i.e. the CNF formula)."
+        ),
+    )
+    parser.add_argument(
+        "-s",
+        "--solver",
+        default="glucose-simp",
+        type=str,
+        help=(
+            "The SAT solver to be used."
+        ),
+    )
+    parser.add_argument(
+        "-v",
+        "--verb",
+        default=1,
+        type=int,
+        choices=range(0,2),
+        help=(
+            "Verbosity of the SAT solver used."
+        ),
+    )
 
+    args = parser.parse_args()
+
+    instance = load_instance(args.input)
     cnf, atomic_statements_size = encode()
 
-    output_name = "formula.cnf"
-    solver_name = "glucose-simp"
-
-    create_formula_file(output_name, cnf, len(ATOMIC_STATEMENTS))
+    create_formula_file(args.output, cnf, len(ATOMIC_STATEMENTS))
     
-    result = call_solver(output_name, solver_name, 0)
+    result = call_solver(args.output, args.solver, args.verb)
 
     print_result(result)
