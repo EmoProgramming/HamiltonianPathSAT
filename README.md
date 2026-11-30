@@ -81,7 +81,7 @@ In all of above constraints exactly $r$ variables must be true from some set of 
 
 Let $t = r+1$, let $V$ be set of variables of size $k$ from which $r$ variables must be true.
 
-$\bigvee_{W \subset V, |W| = t} \bigwedge_{v \in W} \neg v$
+$\bigwedge_{W \subset V, |W| = t} \bigvee_{v \in W} \neg v$
 
 Now if $r+1$ or more variables are set to be true, then the statement is not satisfied.
 
@@ -89,7 +89,7 @@ Now if $r+1$ or more variables are set to be true, then the statement is not sat
 
 Let $s = k - r + 1$, let $V$ be set of variables of size $k$ from which $r$ variables must be true.
 
-$\bigvee_{W \subset V, |W| = s} \bigwedge_{v \in W} v$
+$\bigwedge_{W \subset V, |W| = s} \bigvee_{v \in W} v$
 
 Now if $r-1$ or less variables are set to be true, then the statement is not satisfied.
 
