@@ -12,10 +12,10 @@
 - [ ] additional options and statistics of solving
 
 ### README
-- [ ] problem description (parameters, constraints, examples, ...)
-- [ ] encoding to CNF
-- [ ] user documentation of python script
-- [ ] example instances 
+- [x] problem description (parameters, constraints, examples, ...)
+- [x] encoding to CNF
+- [x] user documentation of python script
+- [x] example instances 
 - [ ] experiments
 
 ## Documentation
