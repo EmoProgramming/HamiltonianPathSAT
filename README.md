@@ -127,20 +127,42 @@ $A \implies (B \wedge C) \vee (D \wedge E)...$
 
 The CNF of above in the set notation looks like this:
 {
-    {$\neg A, B, D$}
-    {$\neg A, B, E$}
-    {$\neg A, C, D$}
-    {$\neg A, C, E$}
+    { $\neg A, B, D$ }
+    { $\neg A, B, E$ }
+    { $\neg A, C, D$ }
+    { $\neg A, C, E$ }
 }
 
 From this the pattern could be found. In the first place there is always $\neg A$. In the second place there is always variable from the first bracket after implication symbol. In the third place there is value from the second bracket after implication symbol and so on.
 
 The approach to see why it's true is by simplifying the implication. Firstly, remove it:
 $\neg A \vee (B \wedge C) \vee (D \wedge E) ...$
-And then by expanding $(\neg A \vee (B \wedge C))$. This would get us {{ $\neg A, B$ }, {$\neg A, C$}}. Now after adding the next bracket $(D \wedge E)$, this will add either $D$ or $E$ at the end. This would continue similarly for statements with more brackets.
+And then by expanding $(\neg A \vee (B \wedge C))$. This would get us {{ $\neg A, B$ }, { $\neg A, C$ }}. Now after adding the next bracket $(D \wedge E)$, this will add either $D$ or $E$ at the end. This would continue similarly for statements with more brackets.
 
 
 ### User Documentation
+
+Basic usage: 
+```
+hamiltonianPath.py [-h] [-i INPUT] [-o OUTPUT] [-s SOLVER] [-v {0,1}]
+```
+
+Command-line options:
+
+* `-h`, `--help` : Show a help message and exit.
+* `-i INPUT`, `--input INPUT` : The instance file. Default: "input.in".
+* `-o OUTPUT`, `--output OUTPUT` : Output file for the DIMACS format (i.e. the CNF formula).
+* `-s SOLVER`, `--solver SOLVER` : The SAT solver to be used.
+*  `-v {0,1}`, `--verb {0,1}` :  Verbosity of the SAT solver used.
+
+## Example instances
+
+* `input-triangle`: A triangle graph. (solvable)
+* `input-rectangle.in`: A rectangle graph. (solvable)
+* `input-random10.in`: A random graph on 10 vertices. (solvable)
+* `input-path-unsat.in`: A path graph. (unsolvable)
+* `input-no-edges-unsat.in`: A graph without edges. (unsolvable)
+* `input-disconnected-unsat.in`: A disconnected graph. (unsolvable)
 
 
 
