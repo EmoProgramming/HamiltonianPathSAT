@@ -94,19 +94,21 @@ $\bigwedge_{W \subset V, |W| = s} \bigvee_{v \in W} v$
 Now if $r-1$ or less variables are set to be true, then the statement is not satisfied.
 
 
-#### $n$ variables must be true (from $k$ variables)
+#### $r$ variables must be true (from $k$ variables)
 
-Now this statement may be used for first, second and third constraint, however with differenet variables. Fr the first constraint the set of variables will be all $e_{ij}$. For the second constraint for some vertex $v$ the set of variables will be all edges outgoing from $v$, and similiar for third constraint.
+Now this statement may be used for first, second and third constraint, however with differenet variables. For the first constraint the set of variables will be all $e_{ij}$. For the second constraint for some vertex $v$ the set of variables will be all edges outgoing from $v$, and similiar for third constraint, but ingoing edges.
 
 #### 4. constraint
 
 For the last contraint both sets of variables will be used. In the second set there is $p_{vk}$, which says that position of vertex $v$ is $k$. This set will have total of $N^2$ variables. For every vertex there are $N$ possible positions. 
 
 For these variables are required these constraints:
-$I.$ To one vertex may be assigned only one position.
+
+$I.$ To a vertex may be assigned only one position.
+
 $II.$ single position may contain only one vertex. 
 
-These two conditions may be encoded by already shown approach which contrains exactly $r$ variables from $k$ to be true.
+These two conditions may be encoded by already shown approach which constrains exactly $r$ variables from $k$ to be true.
 For the $I.$ exactly one of the $p_{vk}$ for every $k$ from $1$ to $N$ must be true (where $v$ is fixed).
 For the $II.$ exactly one of the $p_{vk}$ for every $v$ from $1$ to $N$, must be true (where $k$ is fixed).
 
@@ -114,7 +116,7 @@ The last statement is following
 
 $e_{ij} \implies \bigvee_{\forall l \in {1, ..., N-1}} (p_{i,l} \wedge p_{j,l+1})$
 
-This statements says that if $e_{ij}$ is part of Hamiltonian Path, then position of $i$ must be right before position of $j$.
+This statements says that if $e_{ij}$ is part of Hamiltonian Path, then position of $i$ must be right before position of $j$ in the Hamiltonian Path.
 
 #### Encoding to CNF
 
@@ -125,17 +127,17 @@ $A \implies (B \wedge C) \vee (D \wedge E)...$
 
 The CNF of above in the set notation looks like this:
 {
-    ${\neg A, B, D}$
-    ${\neg A, B, E}$
-    ${\neg A, C, D}$
-    ${\neg A, C, E}$
+    {$\neg A, B, D$}
+    {$\neg A, B, E$}
+    {$\neg A, C, D$}
+    {$\neg A, C, E$}
 }
 
-From this the pattern could be found. In the first place there is always $\neg a$. In the second place there is always some value from the first bracket after implication symbol. In the third place there is value from the second bracket after implication symbol and so on.
+From this the pattern could be found. In the first place there is always $\neg A$. In the second place there is always variable from the first bracket after implication symbol. In the third place there is value from the second bracket after implication symbol and so on.
 
-The approach to see why it's true is by modifing the implication. Firstly, remove it:
+The approach to see why it's true is by simplifying the implication. Firstly, remove it:
 $\neg A \vee (B \wedge C) \vee (D \wedge E) ...$
-And then by expanding $(\neg A \vee (B \wedge C))$. This would get us ${{\neg A, B}, {\neg A, C}}$. Now after adding the next bracket $(D \wedge E)$, this will add either $D$ or $E$ at the end. This would continue similarly for statements with more brackets.
+And then by expanding $(\neg A \vee (B \wedge C))$. This would get us {{$\neg A, B$}, {$\neg A, C$}}. Now after adding the next bracket $(D \wedge E)$, this will add either $D$ or $E$ at the end. This would continue similarly for statements with more brackets.
 
 
 ### User Documentation
