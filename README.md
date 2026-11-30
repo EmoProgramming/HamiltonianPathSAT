@@ -53,4 +53,4 @@ The following lines represents edges, on single line there are two vertices, whi
 
 ### Encoding
 
-The problem is using two sets of variables. The first is e_{ij}
+The problem is using two sets of variables. The first is &&e_{ij}&&, which represents that edge that connects vertex i with vertex j is part of Hamiltonian Path. These variables will tell us the solution to the Hamiltonian Path Problem. The second is p_{vk}, which represents that vertex v has position k.
