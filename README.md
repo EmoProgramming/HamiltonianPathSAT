@@ -81,5 +81,34 @@ In all of above constraints exactly $n$ variables must be true from some set of 
 
 Let $t = n+1$, let $V$ be set of variables of size $k$ from which $n$ variables must be true.
 
-$\bigvee_{W \subset V, |W| = t} \bigwedge_{v \isin W} \neg v$
+$\bigvee_{W \subset V, |W| = t} \bigwedge_{v \in W} \neg v$
+
+Now if $n+1$ or more variables are set to be true, then the statement is not satisfied.
+
+#### Encoding of At least $n$ variables must be true (from $k$ variables)
+
+Let $s = k - n + 1$, let $V$ be set of variables of size $k$ from which $n$ variables must be true.
+
+$\bigvee_{W \subset V, |W| = s} \bigwedge_{v \in W} v$
+
+Now if $n-1$ or less variables are set to be true, then the statement is not satisfied.
+
+
+#### $n$ variables must be true (from $k$ variables)
+
+Now this statement may be used for first, second and third constraint, however with differenet variables. FOr the first constraint the set of variables will be all $e_{ij}$. For the second constraint for some vertex $v$ the set of variables will be all edges outgoing from $v$, and similiar for third constraint.
+
+#### 4. constraint
+
+For the last contraint both sets of variables will be used. In the second set there is $p_{vk}$, which says that position of vertex $v$ is $k$. This set will have total of $N^2$ variables. For every vertex there are $N$ possible positions. 
+
+For these variables are required these constraints:
+$I.$ To one vertex may be assigned only one position.
+$II.$ single position may contain only one vertex. 
+
+These two conditions may be encoded by already shown approach which contrains exactly $n$ variables from $k$ to be true.
+For the $I.$ exactly one of the $p_{vk}$ for every $k$ from $1$ to $N$ must be true.
+For the $II.$ exactly one of the $p_{vk}$ for every $v$ from $1$ to $N$, must be true.
+
+
 
