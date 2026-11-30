@@ -112,9 +112,33 @@ For the $II.$ exactly one of the $p_{vk}$ for every $v$ from $1$ to $N$, must be
 
 The last statement is following
 
-$e_{ij} \implies \bidvee_{\forall l \in {1, ..., N-1}} (p_{i,l} \wedge p_{j,l+1})$
+$e_{ij} \implies \bigvee_{\forall l \in {1, ..., N-1}} (p_{i,l} \wedge p_{j,l+1})$
+
+This statements says that if $e_{ij}$ is part of Hamiltonian Path, then position of $i$ must be right before position of $j$.
+
+#### Encoding to CNF
+
+Only the last statement is not in CNF, however it may be converted. 
+
+First, let's rename the variable names for better readability to following
+$A \implies (B \wedge C) \vee (D \wedge E)...$
+
+The CNF of above in the set notation looks like this:
+{
+    ${\neg A, B, D}$
+    ${\neg A, B, E}$
+    ${\neg A, C, D}$
+    ${\neg A, C, E}$
+}
+
+From this the pattern could be found. In the first place there is always $\neg a$. In the second place there is always some value from the first bracket after implication symbol. In the third place there is value from the second bracket after implication symbol and so on.
+
+The approach to see why it's true is by modifing the implication. Firstly, remove it:
+$\neg A \vee (B \wedge C) \vee (D \wedge E) ...$
+And then by expanding $(\neg A \vee (B \wedge C))$. This would get us ${{\neg A, B}, {\neg A, C}}$. Now after adding the next bracket $(D \wedge E)$, this will add either $D$ or $E$ at the end. This would continue similarly for statements with more brackets.
 
 
+### User Documentation
 
 
 
