@@ -19,6 +19,9 @@ def load_instance(input_file_name):
         NUMBER_OF_VERTICES, NUMBER_OF_EDGES = map(int, file.readline().split())
         START_VERTEX, GOAL_VERTEX = map(int, file.readline().split()) # start and end of hamiltonian path
 
+        if (START_VERTEX == GOAL_VERTEX):
+            raise ValueError("Start and goal vertex must be different.")
+
         out_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTICES)} # out_edges[i] are all edges that ends in vertex i
         in_edges = {vertex+1:[] for vertex in range(NUMBER_OF_VERTICES)} 
 
@@ -55,6 +58,9 @@ def encode():
 
     cnf = [] # final cnf to solver
 
+    if (NUMBER_OF_EDGES == 0):
+        return [[]], len(ATOMIC_STATEMENTS)
+
     restrict_number_of_edges(cnf) # exactly NUMBER_OF_VERTICES - 1 edges must be in hamiltonian path
     restrict_degrees_of_path(cnf) # each vertex must have 1 in and 1 out edges except start and goal vertex
 
@@ -72,6 +78,9 @@ def restrict_number_of_edges(cnf):
         cnf += new_cnf
 
 def exactly_n_from_k(variables, n, k): # add cnf statement, that exactly n variables must be satisfied
+
+    if n > k:
+        return [[]]
 
     new_cnf = []
     combs = combinations(variables, k - n + 1)
