@@ -75,11 +75,11 @@ For the first 3 constraints we will use the first set of variable, in which $e_{
 
 For all these the same method will be used. First constraints says that exactly $N-1$ variables $e_{ij}$ must be true. The second constraint says that for every vertex (except goal vertex) exactly 1 variable from its outgoing edges must be taken and therefor must be true. Similiar for the third, for every vertex (except start vertex) exactly 1 variable must be taken from its ingoing edges. 
 
-In all of above constraints exactly $n$ variables must be true from $k$ variables. Such statement we may encode by splitting into two parts: At most $n$ variables must be true. At least $n$ variables must be true.
+In all of above constraints exactly $n$ variables must be true from some set of variables of size $k$. Such statement we may encode by splitting into two parts: At most $n$ variables must be true. At least $n$ variables must be true.
 
-##### Encoding of At most $n$ variables must be true (from $k$ variables)
+#### Encoding of At most $n$ variables must be true (from $k$ variables)
 
 Let $t = n+1$, let $V$ be set of variables of size $k$ from which $n$ variables must be true.
 
-$\bigvee{W \subset V, |W| = t}$
+$\bigvee_{W \subset V, |W| = t} \bigwedge_{v \isin W} \neg v$
 
