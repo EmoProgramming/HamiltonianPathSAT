@@ -107,8 +107,14 @@ $I.$ To one vertex may be assigned only one position.
 $II.$ single position may contain only one vertex. 
 
 These two conditions may be encoded by already shown approach which contrains exactly $n$ variables from $k$ to be true.
-For the $I.$ exactly one of the $p_{vk}$ for every $k$ from $1$ to $N$ must be true.
-For the $II.$ exactly one of the $p_{vk}$ for every $v$ from $1$ to $N$, must be true.
+For the $I.$ exactly one of the $p_{vk}$ for every $k$ from $1$ to $N$ must be true (where $v$ is fixed).
+For the $II.$ exactly one of the $p_{vk}$ for every $v$ from $1$ to $N$, must be true (where $k$ is fixed).
+
+The last statement is following
+
+$e_{ij} \implies \bidvee_{\forall l \in {1, ..., N-1}} (p_{i,l} \wedge p_{j,l+1})$
+
+
 
 
 
