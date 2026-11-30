@@ -137,7 +137,7 @@ From this the pattern could be found. In the first place there is always $\neg A
 
 The approach to see why it's true is by simplifying the implication. Firstly, remove it:
 $\neg A \vee (B \wedge C) \vee (D \wedge E) ...$
-And then by expanding $(\neg A \vee (B \wedge C))$. This would get us {{$\neg A, B$}, {$\neg A, C$}}. Now after adding the next bracket $(D \wedge E)$, this will add either $D$ or $E$ at the end. This would continue similarly for statements with more brackets.
+And then by expanding $(\neg A \vee (B \wedge C))$. This would get us {{ $\neg A, B$ }, {$\neg A, C$}}. Now after adding the next bracket $(D \wedge E)$, this will add either $D$ or $E$ at the end. This would continue similarly for statements with more brackets.
 
 
 ### User Documentation
