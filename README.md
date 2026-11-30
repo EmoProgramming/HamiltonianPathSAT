@@ -47,7 +47,7 @@ Below is example of valid input:
 3 2
 ```
 
-The first line contains number of vertices and number of edges, let's denote them $V$, $E$. Vertices are numbered from 1 to the number of vertices. 
+The first line contains number of vertices and number of edges, let's denote them $N$, $M$. Vertices are numbered from 1 to the number of vertices. 
 The second line contains two vertices, the starting vertex $S$ and goal vertex $G$ of Hamiltonian Path. 
 The following lines represents edges, on single line there are two vertices, which means that these two vertices are connected by edge.
 
@@ -73,30 +73,30 @@ These four constraints must give Hamiltonian Path. The 4. constraint ensures tha
 
 For the first 3 constraints we will use the first set of variable, in which $e_{ij}$ represents that the edge from vertex $i$ to vertex $j$ is part of Hamiltonian Path. 
 
-For all these the same method will be used. First constraints says that exactly $N-1$ variables $e_{ij}$ must be true. The second constraint says that for every vertex (except goal vertex) exactly 1 variable from its outgoing edges must be taken and therefor must be true. Similiar for the third, for every vertex (except start vertex) exactly 1 variable must be taken from its ingoing edges. 
+For all these the same method will be used. First constraint says that exactly $N-1$ variables $e_{ij}$ must be true. The second constraint says that for every vertex (except goal vertex) exactly 1 variable from its outgoing edges must be taken and therefore must be true. Similiar for the third, for every vertex (except start vertex) exactly 1 variable must be taken from its ingoing edges. 
 
-In all of above constraints exactly $n$ variables must be true from some set of variables of size $k$. Such statement we may encode by splitting into two parts: At most $n$ variables must be true. At least $n$ variables must be true.
+In all of above constraints exactly $r$ variables must be true from some set of variables of size $k$. Such statement we may encode by splitting into two parts: At most $r$ variables must be true. At least $r$ variables must be true.
 
-#### Encoding of At most $n$ variables must be true (from $k$ variables)
+#### Encoding of At most $r$ variables must be true (from $k$ variables)
 
-Let $t = n+1$, let $V$ be set of variables of size $k$ from which $n$ variables must be true.
+Let $t = r+1$, let $V$ be set of variables of size $k$ from which $r$ variables must be true.
 
 $\bigvee_{W \subset V, |W| = t} \bigwedge_{v \in W} \neg v$
 
-Now if $n+1$ or more variables are set to be true, then the statement is not satisfied.
+Now if $r+1$ or more variables are set to be true, then the statement is not satisfied.
 
-#### Encoding of At least $n$ variables must be true (from $k$ variables)
+#### Encoding of At least $r$ variables must be true (from $k$ variables)
 
-Let $s = k - n + 1$, let $V$ be set of variables of size $k$ from which $n$ variables must be true.
+Let $s = k - r + 1$, let $V$ be set of variables of size $k$ from which $r$ variables must be true.
 
 $\bigvee_{W \subset V, |W| = s} \bigwedge_{v \in W} v$
 
-Now if $n-1$ or less variables are set to be true, then the statement is not satisfied.
+Now if $r-1$ or less variables are set to be true, then the statement is not satisfied.
 
 
 #### $n$ variables must be true (from $k$ variables)
 
-Now this statement may be used for first, second and third constraint, however with differenet variables. FOr the first constraint the set of variables will be all $e_{ij}$. For the second constraint for some vertex $v$ the set of variables will be all edges outgoing from $v$, and similiar for third constraint.
+Now this statement may be used for first, second and third constraint, however with differenet variables. Fr the first constraint the set of variables will be all $e_{ij}$. For the second constraint for some vertex $v$ the set of variables will be all edges outgoing from $v$, and similiar for third constraint.
 
 #### 4. constraint
 
@@ -106,7 +106,7 @@ For these variables are required these constraints:
 $I.$ To one vertex may be assigned only one position.
 $II.$ single position may contain only one vertex. 
 
-These two conditions may be encoded by already shown approach which contrains exactly $n$ variables from $k$ to be true.
+These two conditions may be encoded by already shown approach which contrains exactly $r$ variables from $k$ to be true.
 For the $I.$ exactly one of the $p_{vk}$ for every $k$ from $1$ to $N$ must be true (where $v$ is fixed).
 For the $II.$ exactly one of the $p_{vk}$ for every $v$ from $1$ to $N$, must be true (where $k$ is fixed).
 
