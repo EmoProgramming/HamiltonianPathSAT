@@ -165,4 +165,24 @@ Command-line options:
 * `input-disconnected-unsat.in`: A disconnected graph. (unsolvable)
 
 
+## Experiments
+
+| *number of vertices* | *number of edges* | *time (s)* |
+|------------:|:-----------|:-----------:|
+ 3 | 3 | 0
+ 6 | 23 | 9
+ 6 | 24 | 17
+ 6 | 25 | 29
+ 6 | 26 | 49
+ 7 | 20 | 7
+ 7 | 21 | 14
+ 7 | 22 | 33
+ 7 | 23 | 68
+ 8 | 19 | 11
+ 8 | 20 | 30
+ 8 | 21 | 62
+ 9 | 19 | 17
+ 9 | 20 | 80
+ 10 | 19 | 39
+ 10 | 20 | 136
 
