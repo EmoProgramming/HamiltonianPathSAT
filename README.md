@@ -150,7 +150,7 @@ Command-line options:
 Below may be found experiments in which are measured execution time of the solver. The goal of experiments is to find out how much is increasing the time based on the number of vertices or edges. All the following instances are SAT.
 
 | *number of vertices* | *number of edges* | *time (s)* |
-|------------:|:-----------|:-----------:|
+|:---------:|:---------:|:-----------:|
  3 | 3 | 0
  6 | 23 | 9
  6 | 24 | 17
