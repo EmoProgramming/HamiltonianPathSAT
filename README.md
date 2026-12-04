@@ -1,26 +1,6 @@
 # Hamiltonian path using SAT solver Glucose.
 
-## TODO LIST
-
-### Python script
-
-- [x] handle input problem
-- [x] encode to CNF in format DIMACS CNF
-- [x] call Glucose solver, find solution 
-- [x] decodes back
-- [x] print human-readable solution
-- [ ] additional options and statistics of solving
-
-### README
-- [x] problem description (parameters, constraints, examples, ...)
-- [x] encoding to CNF
-- [x] user documentation of python script
-- [x] example instances 
-- [ ] experiments
-
-## Documentation
-
-### Problem Description
+## Problem Description
 
 The Hamiltonian Path Problem is problem of determining wheter graph has Hamiltonian path. More specifically, let G be a directed graph, let S and T be vertices of graph G, then Hamiltonian path in graph G from S to T is path starting in vertex S using edges of G and visiting every vertex in graph once and ending in vertex T.
 
@@ -51,11 +31,11 @@ The first line contains number of vertices and number of edges, let's denote the
 The second line contains two vertices, the starting vertex $S$ and goal vertex $G$ of Hamiltonian Path. 
 The following lines represents edges, on single line there are two vertices, which means that these two vertices are connected by edge.
 
-### Encoding
+## Encoding
 
 The problem is using two sets of variables. The first is $e_{ij}$, which represents that edge that connects vertex $i$ with vertex $j$ is part of Hamiltonian Path. These variables will tell us the solution to the Hamiltonian Path Problem. The second is $p_{vk}$, which represents that vertex $v$ has position $k$.
 
-#### Constraints
+### Constraints
 
 In my implementation Hamiltonian Path is described by these 4 constraints.
 
@@ -69,7 +49,7 @@ In my implementation Hamiltonian Path is described by these 4 constraints.
 
 These four constraints must give Hamiltonian Path. The 4. constraint ensures that we have path, the 1. ensures that its length is $N-1$. The 2. and 3. ensures that the path starts $S$ and ends in $G$.
 
-#### Encoding to SAT
+### First, second and third constraint
 
 For the first 3 constraints we will use the first set of variable, in which $e_{ij}$ represents that the edge from vertex $i$ to vertex $j$ is part of Hamiltonian Path. 
 
@@ -93,12 +73,11 @@ $\bigwedge_{W \subset V, |W| = s} \bigvee_{v \in W} v$
 
 Now if $r-1$ or less variables are set to be true, then the statement is not satisfied.
 
+#### Exactly $r$ variables must be true (from $k$ variables)
 
-#### $r$ variables must be true (from $k$ variables)
+Now this statement may be used for first, second and third constraint, however with differenet variables. For the first constraint the set of variables will be all $e_{ij}$. For the second constraint for some vertex $v$ the set of variables will be all edges outgoing from $v$, and similiar for the third constraint, but ingoing edges.
 
-Now this statement may be used for first, second and third constraint, however with differenet variables. For the first constraint the set of variables will be all $e_{ij}$. For the second constraint for some vertex $v$ the set of variables will be all edges outgoing from $v$, and similiar for third constraint, but ingoing edges.
-
-#### 4. constraint
+### Last constraint
 
 For the last contraint both sets of variables will be used. In the second set there is $p_{vk}$, which says that position of vertex $v$ is $k$. This set will have total of $N^2$ variables. For every vertex there are $N$ possible positions. 
 
@@ -118,7 +97,7 @@ $e_{ij} \implies \bigvee_{\forall l \in {1, ..., N-1}} (p_{i,l} \wedge p_{j,l+1}
 
 This statements says that if $e_{ij}$ is part of Hamiltonian Path, then position of $i$ must be right before position of $j$ in the Hamiltonian Path.
 
-#### Encoding to CNF
+### Encoding to CNF
 
 Only the last statement is not in CNF, however it may be converted. 
 
@@ -140,7 +119,7 @@ $\neg A \vee (B \wedge C) \vee (D \wedge E) ...$
 And then by expanding $(\neg A \vee (B \wedge C))$. This would get us {{ $\neg A, B$ }, { $\neg A, C$ }}. Now after adding the next bracket $(D \wedge E)$, this will add either $D$ or $E$ at the end. This would continue similarly for statements with more brackets.
 
 
-### User Documentation
+## User Documentation
 
 Basic usage: 
 ```
@@ -150,7 +129,7 @@ hamiltonianPath.py [-h] [-i INPUT] [-o OUTPUT] [-s SOLVER] [-v {0,1}]
 Command-line options:
 
 * `-h`, `--help` : Show a help message and exit.
-* `-i INPUT`, `--input INPUT` : The instance file. Default: "input.in".
+* `-i INPUT`, `--input INPUT` : The instance file. Default: "instances/input-triangle.in".
 * `-o OUTPUT`, `--output OUTPUT` : Output file for the DIMACS format (i.e. the CNF formula).
 * `-s SOLVER`, `--solver SOLVER` : The SAT solver to be used.
 *  `-v {0,1}`, `--verb {0,1}` :  Verbosity of the SAT solver used.
@@ -163,9 +142,12 @@ Command-line options:
 * `input-path-unsat.in`: A path graph. (unsolvable)
 * `input-no-edges-unsat.in`: A graph without edges. (unsolvable)
 * `input-disconnected-unsat.in`: A disconnected graph. (unsolvable)
-
+* `input-same-start-and-goal.in`: Start and end vertex are same. (unsolvable)
+* `input-x-y.in`: Graphs with x vertices and y edges. (all solvable)
 
 ## Experiments
+
+Below may be found experiments in which are measured execution time of the solver. The goal of experiments is to find out how much is increasing the time based on the number of vertices or edges. All the following instances are SAT.
 
 | *number of vertices* | *number of edges* | *time (s)* |
 |------------:|:-----------|:-----------:|
@@ -186,3 +168,8 @@ Command-line options:
  10 | 19 | 39
  10 | 20 | 136
 
+The experiments in the table suggest that the time is increasing rapidly as the number of vertices grows. This is noticeable when comparing the graphs with 20 edges. The time increases from 7 seconds for 7 vertices to 136 seconds for 10 vertices. However, more experiments would be needed to say something about how quickly the time grows. Also the structure of graph may play a role in the solving time. 
+
+Time is similarly increasing as the number of edges grows. For 6 vertices from 9 seconds for 23 edges to 49 seconds for 26 edges. For 7 vertices from 7 seconds for 20 edges to 68 seconds for 23 edges. For 10 vertices from 39 seconds for 19 edges to 136 seconds for 20 edges. Also as the number of vertices increases the time is more sensitive to the number of edges. For example, for the graphs with 6, 7 or 8 vertices when added new edge the time is approximately 2 times longer than before, however for graph with 9 the it takes 17 seconds for 19 edges and 80 seconds for 20 edges, and for graph with 10 vertices it takes 39 seconds for 19 edges and 136 seconds for 20 edges.
+
+More experiments would be needed to estimate the growth rate of solving time more accurately.
